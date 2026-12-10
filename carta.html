@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CartaLab | Academia de comunicación laboral</title>
+
+<style>
+:root{
+ --navy:#142b57;
+ --blue:#2862bd;
+ --blue2:#4b82e7;
+ --red:#ec5367;
+ --purple:#7961c9;
+ --bg:#f3f6fc;
+ --white:#fff;
+ --ink:#203454;
+ --muted:#71809a;
+ --line:#e5eaf3;
+ --shadow:0 12px 35px #203d7012;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--ink);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+ outline:3px solid #f2a1ad;outline-offset:3px
+}
+
+/* ANIMACIONES */
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-3deg)}
+ 50%{transform:translateY(-13px) rotate(3deg)}
+}
+@keyframes drift{
+ from{transform:translateX(100%)}
+ to{transform:translateX(-120%)}
+}
+@keyframes fade{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes shine{
+ 0%{background-position:0%}
+ 100%{background-position:200%}
+}
+@keyframes pulse{
+ 0%,100%{box-shadow:0 0 0 0 #ffffff30}
+ 50%{box-shadow:0 0 0 12px #ffffff00}
+}
+
+/* PORTADA */
+#welcome{
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ padding:25px;
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(135deg,#10234a,#2458a6 58%,#e84f69);
+}
+.orbit{
+ position:absolute;
+ width:390px;height:390px;
+ border:1px solid #ffffff35;
+ border-radius:50%;
+ animation:float 8s ease-in-out infinite;
+}
+.orbit.one{top:-180px;right:-90px}
+.orbit.two{bottom:-240px;left:-90px;width:500px;height:500px}
+.floating{
+ position:absolute;
+ font-size:52px;
+ opacity:.25;
+ animation:float 5s ease-in-out infinite;
+}
+.f1{top:12%;left:8%}
+.f2{right:10%;bottom:13%;animation-delay:1s}
+.f3{top:65%;left:14%;animation-delay:2s}
+.welcome-box{
+ position:relative;
+ z-index:2;
+ width:min(970px,100%);
+ background:#ffffffed;
+ padding:clamp(25px,5vw,55px);
+ border-radius:28px;
+ box-shadow:0 30px 90px #081a4080;
+ animation:fade .8s ease;
+}
+.tag{
+ display:inline-block;
+ background:#eaf0ff;
+ color:#2856a4;
+ border-radius:30px;
+ padding:9px 14px;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:1.3px;
+}
+.welcome-box h1{
+ font-size:clamp(38px,7vw,70px);
+ line-height:1.03;
+ color:#172f5e;
+ margin:20px 0 12px;
+}
+.welcome-box h1 span{color:var(--red)}
+.welcome-box>p{
+ max-width:690px;
+ color:var(--muted);
+ line-height:1.8;
+}
+.team-title{
+ margin-top:30px;
+ color:#566b92;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1.5px;
+}
+.team-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:11px;
+ margin-top:13px;
+}
+.person{
+ padding:14px;
+ border-radius:12px;
+ background:#f0f4ff;
+ color:#24457e;
+ font-weight:bold;
+ border:1px solid #e2eaff;
+ transition:.25s;
+}
+.person:hover{transform:translateY(-4px);background:#e4ecff}
+.person b{color:var(--red);margin-right:8px}
+.enter{
+ margin-top:28px;
+ padding:16px 24px;
+ border:0;
+ border-radius:12px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(100deg,#2459aa,#e84f69);
+ box-shadow:0 9px 25px #244b9235;
+ transition:.25s;
+}
+.enter:hover{transform:translateY(-3px)}
+.welcome-foot{font-size:11px;color:#8a96ac;margin-top:22px}
+
+/* ESTRUCTURA */
+#app{display:none;min-height:100vh}
+.sidebar{
+ position:fixed;left:0;top:0;bottom:0;
+ width:245px;
+ overflow-y:auto;
+ background:#122a55;
+ color:white;
+ padding:22px 14px;
+ z-index:20;
+}
+.brand{
+ font-size:23px;
+ font-weight:900;
+ padding:12px 12px 24px;
+}
+.brand span{color:#ff7180}
+.nav-label{
+ color:#91a9d4;
+ font-size:10px;
+ letter-spacing:1.5px;
+ padding:17px 12px 8px;
+}
+.nav-link{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ text-decoration:none;
+ color:#dbe6ff;
+ padding:12px;
+ border-radius:10px;
+ font-size:13px;
+ margin:3px 0;
+ transition:.2s;
+}
+.nav-link:hover,.nav-link.active{
+ background:#ffffff1a;
+ color:white;
+}
+.nav-link.active{border-left:3px solid #ff7180}
+.nav-link span{width:22px;text-align:center;font-size:17px}
+.sidebar-note{
+ background:#ffffff12;
+ border-radius:12px;
+ padding:14px;
+ margin-top:25px;
+ color:#d8e4ff;
+ font-size:12px;
+ line-height:1.6;
+}
+.content{margin-left:245px;min-height:100vh}
+.topbar{
+ position:sticky;top:0;z-index:10;
+ height:70px;
+ background:#ffffffed;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 30px;
+}
+.topbar small{color:var(--muted)}
+.status{
+ background:#eaf7ef;
+ color:#21834a;
+ border-radius:30px;
+ padding:8px 12px;
+ font-size:11px;
+ font-weight:bold;
+}
+main{padding:32px;max-width:1450px;margin:auto}
+.page{display:none;animation:fade .4s ease}
+.page.active{display:block}
+.eyebrow{
+ color:var(--red);
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:1.5px;
+}
+h2{
+ font-size:clamp(29px,4vw,42px);
+ color:#183463;
+ margin:10px 0;
+}
+.lead{
+ max-width:820px;
+ color:var(--muted);
+ line-height:1.85;
+}
+.hero{
+ margin-top:25px;
+ padding:35px;
+ border-radius:22px;
+ background:linear-gradient(110deg,#183c80,#3268c2 65%,#e85268);
+ color:white;
+ display:grid;
+ grid-template-columns:1.5fr .5fr;
+ gap:20px;
+ align-items:center;
+ overflow:hidden;
+}
+.hero h3{font-size:clamp(26px,4vw,39px);margin:12px 0}
+.hero p{color:#e2ebff;line-height:1.8}
+.hero-art{
+ font-size:95px;
+ text-align:center;
+ animation:float 5s ease-in-out infinite;
+}
+.btn{
+ border:0;
+ border-radius:10px;
+ padding:13px 17px;
+ font-weight:bold;
+ background:var(--blue);
+ color:white;
+ transition:.2s;
+}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.white{background:white;color:#204b91}
+.btn.red{background:var(--red)}
+.btn.light{background:#eaf0ff;color:#244c91}
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:15px;
+ margin:38px 0 16px;
+}
+.section-title h3{margin:0;color:#1b3b72;font-size:22px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+ margin-top:20px;
+}
+.card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:22px;
+ box-shadow:var(--shadow);
+ transition:.25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 38px #203d7020}
+.card-icon{
+ width:48px;height:48px;
+ border-radius:14px;
+ display:grid;place-items:center;
+ font-size:23px;
+ background:#edf2ff;
+}
+.card h3{color:#20427c;margin:15px 0 8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.pill{
+ display:inline-block;
+ border-radius:20px;
+ padding:7px 10px;
+ font-size:10px;
+ font-weight:bold;
+ color:#d4495b;
+ background:#fff0f2;
+}
+.banner{
+ padding:22px;
+ border-radius:13px;
+ background:#eaf0ff;
+ border-left:5px solid #4776ce;
+ color:#304b79;
+ line-height:1.8;
+ margin-top:23px;
+}
+.banner.red{background:#fff0f2;border-color:#e65367;color:#813c48}
+.ticker{
+ margin-top:24px;
+ background:#142e61;
+ color:white;
+ border-radius:12px;
+ overflow:hidden;
+ white-space:nowrap;
+ padding:13px 0;
+}
+.ticker span{
+ display:inline-block;
+ padding-left:100%;
+ animation:drift 23s linear infinite;
+ font-size:13px;
+ letter-spacing:.5px;
+}
+.paper-showcase{
+ margin-top:25px;
+ display:flex;
+ gap:18px;
+ overflow:hidden;
+}
+.moving-paper{
+ min-width:150px;
+ height:180px;
+ background:white;
+ border:1px solid #e3e8f2;
+ border-radius:12px;
+ padding:17px;
+ box-shadow:var(--shadow);
+ animation:float 5s ease-in-out infinite;
+}
+.moving-paper:nth-child(2){animation-delay:.7s}
+.moving-paper:nth-child(3){animation-delay:1.4s}
+.paper-lines{
+ height:6px;
+ background:#dce5f5;
+ border-radius:5px;
+ margin:12px 0;
+}
+.paper-lines.short{width:60%}
+
+/* TIPOS */
+.table-wrap{overflow-x:auto;margin-top:22px}
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:white;
+ border-radius:13px;
+ overflow:hidden;
+}
+th,td{
+ padding:15px;
+ text-align:left;
+ border-bottom:1px solid var(--line);
+ font-size:13px;
+ line-height:1.6;
+}
+th{background:#193d7c;color:white}
+td{color:#5d6d88}
+.steps{display:grid;gap:12px;margin-top:23px}
+.step{
+ display:grid;
+ grid-template-columns:55px 1fr;
+ gap:15px;
+ background:white;
+ border:1px solid var(--line);
+ padding:18px;
+ border-radius:13px;
+}
+.step-num{
+ width:44px;height:44px;
+ border-radius:13px;
+ background:#eaf0ff;
+ color:#2858a8;
+ display:grid;place-items:center;
+ font-weight:bold;
+}
+.step h3{margin:2px 0 7px;color:#20427c}
+.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+
+/* CREADOR */
+.builder{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ margin-top:22px;
+ align-items:start;
+}
+.form-box,.preview-box,.activity-box{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:23px;
+}
+.form-box h3,.preview-box h3{color:#20427c;margin-top:0}
+.field{margin:14px 0}
+.field label{
+ display:block;
+ font-size:12px;
+ font-weight:bold;
+ color:#405579;
+ margin-bottom:7px;
+}
+.field input,.field textarea,.field select{
+ width:100%;
+ border:1px solid #dbe2ef;
+ background:#fbfcff;
+ padding:12px;
+ border-radius:9px;
+ outline:none;
+}
+.field textarea{min-height:85px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:#4776ce}
+.letter-preview{
+ min-height:430px;
+ padding:25px;
+ background:#fffefa;
+ border:1px solid #eee6d9;
+ color:#333;
+ font:14px/1.9 Georgia,serif;
+ white-space:pre-wrap;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* COMPARTIR */
+.share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.share-card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+.share-card h3{color:#20427c}
+.share-card p{color:var(--muted);font-size:13px;line-height:1.7}
+
+/* LABORATORIO */
+.activity-box{margin-top:20px}
+.exercise{
+ background:#f5f7fd;
+ padding:18px;
+ border-radius:12px;
+ margin:14px 0;
+}
+.exercise label{font-weight:bold;color:#294b82}
+.exercise p{color:#687894;line-height:1.7;font-size:14px}
+.exercise select,.exercise input{
+ padding:11px;border:1px solid #dbe2ef;border-radius:8px;width:100%;margin-top:9px
+}
+.feedback{font-weight:bold;margin-top:12px;min-height:20px}
+
+/* BUSCADOR */
+.search-row{display:flex;gap:10px;margin:22px 0}
+.search-row input{
+ flex:1;min-width:0;padding:14px;
+ border:1px solid #dbe2ef;border-radius:10px
+}
+.glossary-item{
+ background:white;padding:18px;border:1px solid var(--line);
+ border-radius:12px;margin-bottom:10px
+}
+.glossary-item strong{color:#2857a5}
+.glossary-item p{color:var(--muted);line-height:1.7;margin-bottom:0}
+
+/* BIBLIOTECA */
+.example-card{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:20px;margin-bottom:13px
+}
+.example-card h3{color:#20427c}
+.example-card p{color:var(--muted);line-height:1.7;font-size:14px}
+.example-card pre{
+ white-space:pre-wrap;
+ font:13px/1.7 Georgia,serif;
+ background:#faf9f4;padding:16px;border-radius:9px
+}
+
+/* EVALUACIONES */
+.exam-select{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:24px
+}
+.exam-choice{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:20px;cursor:pointer;transition:.2s
+}
+.exam-choice:hover{transform:translateY(-4px);border-color:#7898db}
+.exam-choice h3{color:#20427c}
+.exam-choice p{font-size:13px;color:var(--muted);line-height:1.6}
+.exam-box{
+ background:white;border:1px solid var(--line);
+ border-radius:16px;padding:25px;margin-top:20px
+}
+.exam-top{
+ display:flex;justify-content:space-between;gap:10px;
+ color:#6b7b97;font-size:12px;font-weight:bold
+}
+.exam-progress{height:7px;background:#edf0f7;border-radius:10px;margin:15px 0 25px;overflow:hidden}
+.exam-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2862bd,#e95368);transition:.3s}
+.question{font-size:20px;color:#203f76;line-height:1.5}
+.option{
+ display:block;width:100%;text-align:left;
+ background:#f4f7fd;color:#34517e;
+ border:1px solid #e4eaf5;border-radius:10px;
+ padding:14px;margin:9px 0;
+}
+.option:hover{background:#eaf0ff}
+.option.selected{background:#e6edff;border-color:#4974ca}
+.exam-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.result{
+ text-align:center;background:#f1f5ff;border-radius:15px;padding:30px
+}
+.result strong{font-size:45px;color:#2458a9;display:block}
+
+/* PROGRESO */
+.progress-card{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:20px
+}
+.progress-line{height:10px;background:#edf0f7;border-radius:10px;overflow:hidden}
+.progress-line span{display:block;height:100%;background:linear-gradient(90deg,#2862bd,#e95368);width:0}
+footer{
+ margin-top:50px;
+ background:#122a55;color:#dbe5f7;
+ text-align:center;padding:28px;font-size:12px
+}
+@media(max-width:1000px){
+ .sidebar{width:210px}
+ .content{margin-left:210px}
+ .grid,.share-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+ .sidebar{position:relative;width:100%;height:auto;padding:10px;display:flex;flex-wrap:wrap}
+ .brand{padding:8px}
+ .nav-label,.sidebar-note{display:none}
+ .nav-link{padding:9px;font-size:11px}
+ .content{margin-left:0}
+ .topbar{padding:0 14px}
+ main{padding:20px 14px}
+ .hero{grid-template-columns:1fr;padding:24px}
+ .hero-art{display:none}
+ .grid,.share-grid,.exam-select{grid-template-columns:1fr}
+ .builder{grid-template-columns:1fr}
+ .team-grid{grid-template-columns:repeat(2,1fr)}
+ .welcome-box{padding:25px}
+ .paper-showcase{overflow-x:auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<section id="welcome">
+<div class="orbit one"></div>
+<div class="orbit two"></div>
+<div class="floating f1">📘</div>
+<div class="floating f2">✉️</div>
+<div class="floating f3">📄</div>
+
+<div class="welcome-box">
+<div class="tag">✦ ACADEMIA DIGITAL DE COMUNICACIÓN</div>
+<h1>Carta<span>Lab.</span><br>Tu futuro comienza con una carta.</h1>
+<p>
+Bienvenidos a una experiencia educativa donde aprenderás a comprender,
+redactar y utilizar correctamente la carta de solicitud de empleo.
+Explora nuestras herramientas, realiza actividades y crea tu propio documento.
+</p>
+<div class="team-title">LOS CREADORES DE ESTA EXPERIENCIA</div>
+<div class="team-grid">
+<div class="person"><b>01</b> Elianeo Otaño</div>
+<div class="person"><b>02</b> Eddy Smilk</div>
+<div class="person"><b>03</b> María Ester</div>
+<div class="person"><b>04</b> Modiana</div>
+<div class="person"><b>05</b> Yoanli</div>
+<div class="person"><b>06</b> Angélica</div>
+</div>
+<button class="enter" onclick="enterApp()">ENTRAR A CARTALAB →</button>
+<div class="welcome-foot">APRENDER · PRACTICAR · CREAR · COMPARTIR</div>
+</div>
+</section>
+
+<div id="app">
+<aside class="sidebar">
+<div class="brand">Carta<span>Lab.</span></div>
+
+<div class="nav-label">DESCUBRE</div>
+<a class="nav-link active" href="#" onclick="showPage('home',this)"><span>⌂</span> Inicio</a>
+<a class="nav-link" href="#" onclick="showPage('types',this)"><span>▤</span> Tipos de cartas</a>
+<a class="nav-link" href="#" onclick="showPage('importance',this)"><span>✦</span> Importancia</a>
+<a class="nav-link" href="#" onclick="showPage('learn',this)"><span>◎</span> Cómo redactarla</a>
+
+<div class="nav-label">CREA Y PRACTICA</div>
+<a class="nav-link" href="#" onclick="showPage('create',this)"><span>✎</span> Crear mi carta</a>
+<a class="nav-link" href="#" onclick="showPage('share',this)"><span>➤</span> Compartir mi carta</a>
+<a class="nav-link" href="#" onclick="showPage('lab',this)"><span>🧩</span> Laboratorio</a>
+<a class="nav-link" href="#" onclick="showPage('activities',this)"><span>★</span> Actividades</a>
+
+<div class="nav-label">EXPLORA</div>
+<a class="nav-link" href="#" onclick="showPage('classroom',this)"><span>⌕</span> Aula educativa</a>
+<a class="nav-link" href="#" onclick="showPage('library',this)"><span>▧</span> Biblioteca</a>
+<a class="nav-link" href="#" onclick="showPage('exams',this)"><span>✓</span> Exámenes</a>
+<a class="nav-link" href="#" onclick="showPage('progress',this)"><span>◷</span> Mi progreso</a>
+
+<div class="sidebar-note">
+<strong>¡Bienvenido a CartaLab!</strong><br>
+Tu espacio para aprender a comunicarte con profesionalismo.
+</div>
+</aside>
+
+<div class="content">
+<header class="topbar">
+<div><strong>CartaLab</strong><br><small>Centro de aprendizaje laboral</small></div>
+<div class="status">● MODO EDUCATIVO</div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section class="page active" id="home">
+<div class="eyebrow">BIENVENIDOS A CARTALAB</div>
+<h2>Aprender a escribir también es abrir oportunidades.</h2>
+<p class="lead">
+CartaLab es una plataforma educativa diseñada para enseñar de manera
+dinámica todo lo relacionado con la carta de solicitud de empleo. Su
+propósito es facilitar el aprendizaje mediante explicaciones, ejemplos,
+actividades, herramientas de creación y evaluaciones.
+</p>
+
+<div class="hero">
+<div>
+<div class="eyebrow" style="color:#ffd5dc">TU ESPACIO DE APRENDIZAJE</div>
+<h3>Una buena carta comunica quién eres y qué puedes aportar.</h3>
+<p>
+Explora los contenidos, descubre cómo se organiza una carta,
+practica con ejercicios y crea un modelo personalizado.
+</p>
+<button class="btn white" onclick="showPage('learn')">Comenzar recorrido →</button>
+</div>
+<div class="hero-art">📄</div>
+</div>
+
+<div class="ticker"><span>✦ APRENDE A REDACTAR ✦ DESCUBRE LOS TIPOS DE CARTAS ✦ PRACTICA ✦ CREA TU DOCUMENTO ✦ EVALÚA TUS CONOCIMIENTOS ✦</span></div>
+
+<div class="section-title"><h3>Explora nuestras herramientas</h3><span class="pill">MENÚ INTERACTIVO</span></div>
+<div class="grid">
+<div class="card"><div class="card-icon">📚</div><h3>Aprende</h3><p>Conoce las definiciones, características, funciones y elementos de las cartas laborales. Cada tema contiene explicaciones para comprender su utilidad.</p><button class="btn light" onclick="showPage('types')">Explorar</button></div>
+<div class="card"><div class="card-icon">✍️</div><h3>Crea</h3><p>Completa un formulario educativo y observa cómo se organiza una carta de solicitud de empleo con tus propios datos.</p><button class="btn light" onclick="showPage('create')">Crear carta</button></div>
+<div class="card"><div class="card-icon">🧠</div><h3>Practica</h3><p>Resuelve ejercicios, corrige errores, identifica elementos y comprueba si sabes organizar una carta formal.</p><button class="btn light" onclick="showPage('activities')">Hacer actividades</button></div>
+<div class="card"><div class="card-icon">📖</div><h3>Investiga</h3><p>Consulta el diccionario de términos y la biblioteca de ejemplos para ampliar tus conocimientos.</p><button class="btn light" onclick="showPage('classroom')">Ir al aula</button></div>
+<div class="card"><div class="card-icon">📝</div><h3>Evalúate</h3><p>Realiza tres exámenes diferentes, cada uno con quince preguntas sobre el contenido estudiado.</p><button class="btn light" onclick="showPage('exams')">Ver exámenes</button></div>
+<div class="card"><div class="card-icon">📊</div><h3>Consulta tu progreso</h3><p>Observa las actividades completadas y los resultados de tus evaluaciones durante esta sesión.</p><button class="btn light" onclick="showPage('progress')">Ver progreso</button></div>
+</div>
+
+<div class="section-title"><h3>Un recorrido visual</h3></div>
+<div class="paper-showcase">
+<div class="moving-paper">📄<div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines short"></div></div>
+<div class="moving-paper">📘<div class="paper-lines"></div><div class="paper-lines short"></div><div class="paper-lines"></div></div>
+<div class="moving-paper">✉️<div class="paper-lines"></div><div class="paper-lines"></div><div class="paper-lines short"></div></div>
+<div class="moving-paper">📝<div class="paper-lines short"></div><div class="paper-lines"></div><div class="paper-lines"></div></div>
+</div>
+
+<div class="banner"><strong>PROPÓSITO GENERAL:</strong> desarrollar habilidades de comunicación escrita, comprender la estructura de una carta de solicitud de empleo y aprender a elaborar documentos formales de manera clara, ordenada y profesional.</div>
+</section>
+
+<!-- TIPOS -->
+<section class="page" id="types">
+<div class="eyebrow">CONOCE LAS DIFERENCIAS</div>
+<h2>Tipos de cartas laborales</h2>
+<p class="lead">
+Las cartas laborales son documentos utilizados para establecer comunicación
+con empresas y organizaciones. Su contenido depende del propósito de quien
+escribe y de la situación en la que se encuentra.
+</p>
+<div class="grid">
+<div class="card"><div class="card-icon">📩</div><h3>Solicitud de empleo</h3><p>Se utiliza para solicitar formalmente un puesto de trabajo. En ella, el candidato expresa su interés por una vacante y presenta brevemente sus cualificaciones, conocimientos y capacidades.</p><span class="pill">SOLICITAR UN PUESTO</span></div>
+<div class="card"><div class="card-icon">👤</div><h3>Presentación</h3><p>Acompaña al currículum y permite explicar quién es el candidato, cuáles son sus habilidades, qué experiencia posee y por qué desea trabajar en una organización.</p><span class="pill">PRESENTAR EL PERFIL</span></div>
+<div class="card"><div class="card-icon">📋</div><h3>Autocandidatura</h3><p>Se envía espontáneamente a una empresa aunque no haya publicado una vacante. Su objetivo es expresar interés en futuras oportunidades laborales.</p><span class="pill">CANDIDATURA ESPONTÁNEA</span></div>
+<div class="card"><div class="card-icon">📨</div><h3>Seguimiento</h3><p>Se utiliza para dar seguimiento a una solicitud anterior, agradecer una entrevista o consultar respetuosamente sobre el estado de un proceso de selección.</p><span class="pill">DAR SEGUIMIENTO</span></div>
+<div class="card"><div class="card-icon">🤝</div><h3>Agradecimiento</h3><p>Permite agradecer a una empresa o entrevistador por el tiempo, la atención y la oportunidad de participar en un proceso de selección.</p><span class="pill">AGRADECER</span></div>
+<div class="card"><div class="card-icon">📌</div><h3>Recomendación laboral</h3><p>Documento en el que una persona que conoce el desempeño de un candidato destaca sus cualidades, responsabilidad y capacidades profesionales.</p><span class="pill">RESPALDAR UN PERFIL</span></div>
+</div>
+<div class="section-title"><h3>Comparación de documentos</h3></div>
+<div class="table-wrap"><table>
+<tr><th>Tipo</th><th>Propósito</th><th>Uso habitual</th></tr>
+<tr><td>Solicitud de empleo</td><td>Solicitar una vacante.</td><td>Al aplicar a un puesto.</td></tr>
+<tr><td>Presentación</td><td>Presentar cualificaciones.</td><td>Al acompañar el currículum.</td></tr>
+<tr><td>Autocandidatura</td><td>Mostrar interés espontáneo.</td><td>Cuando no hay vacante anunciada.</td></tr>
+<tr><td>Seguimiento</td><td>Consultar un proceso.</td><td>Después de enviar una solicitud.</td></tr>
+<tr><td>Agradecimiento</td><td>Expresar gratitud.</td><td>Después de una entrevista.</td></tr>
+</table></div>
+<div class="banner red"><strong>PARA RECORDAR:</strong> los nombres y usos pueden variar entre organizaciones. La carta de presentación y la de solicitud pueden tener contenidos parecidos, pero se adaptan a objetivos diferentes.</div>
+</section>
+
+<!-- IMPORTANCIA -->
+<section class="page" id="importance">
+<div class="eyebrow">SU VALOR EN EL MUNDO LABORAL</div>
+<h2>¿Por qué es importante una carta de empleo?</h2>
+<p class="lead">
+La carta de solicitud de empleo permite establecer un primer contacto formal
+entre una persona que busca trabajo y una organización. También ofrece la
+oportunidad de explicar las razones por las que el candidato desea formar
+parte de un equipo.
+</p>
+<div class="grid">
+<div class="card"><div class="card-icon">🎯</div><h3>Expresa interés</h3><p>Comunica claramente el puesto que desea solicitar una persona y demuestra que conoce el motivo de su comunicación.</p></div>
+<div class="card"><div class="card-icon">⭐</div><h3>Destaca capacidades</h3><p>Permite mencionar habilidades, formación y experiencias relacionadas con las responsabilidades del puesto.</p></div>
+<div class="card"><div class="card-icon">🤝</div><h3>Proyecta profesionalismo</h3><p>Una redacción cuidada demuestra respeto, organización, responsabilidad y atención a los detalles.</p></div>
+<div class="card"><div class="card-icon">📬</div><h3>Facilita el contacto</h3><p>Proporciona información para que el departamento de Recursos Humanos pueda comunicarse con el candidato.</p></div>
+<div class="card"><div class="card-icon">🔍</div><h3>Personaliza la candidatura</h3><p>Ayuda a explicar por qué el candidato está interesado en una empresa y qué puede aportar a ella.</p></div>
+<div class="card"><div class="card-icon">🚀</div><h3>Puede abrir oportunidades</h3><p>Contribuye a presentar una candidatura y puede facilitar que el candidato avance hacia una entrevista.</p></div>
+</div>
+<div class="banner"><strong>Ejemplo práctico:</strong> dos personas pueden tener estudios similares. Una carta personalizada permite explicar qué motiva a cada candidato y cuáles son sus capacidades relacionadas con la vacante.</div>
+</section>
+
+<!-- APRENDER -->
+<section class="page" id="learn">
+<div class="eyebrow">GUÍA DE REDACCIÓN</div>
+<h2>Aprende a elaborar una carta</h2>
+<p class="lead">Una carta de solicitud de empleo debe presentar la información en un orden lógico. Estos son los elementos más importantes que debes conocer antes de comenzar a escribir.</p>
+<div class="steps">
+<div class="step"><div class="step-num">01</div><div><h3>Remitente</h3><p>Es la persona que envía el documento. Incluye nombre completo y datos de contacto, como teléfono y correo electrónico, para facilitar una respuesta.</p></div></div>
+<div class="step"><div class="step-num">02</div><div><h3>Fecha</h3><p>Indica el lugar y la fecha en que se redacta la carta. Permite identificar cuándo fue enviada la comunicación.</p></div></div>
+<div class="step"><div class="step-num">03</div><div><h3>Destinatario</h3><p>Identifica a la persona, departamento o empresa que recibirá la solicitud. Siempre que sea posible, conviene conocer el nombre del destinatario.</p></div></div>
+<div class="step"><div class="step-num">04</div><div><h3>Saludo formal</h3><p>Inicia el mensaje con una expresión respetuosa. Por ejemplo: «Estimado equipo de selección» o «Distinguido señor o señora».</p></div></div>
+<div class="step"><div class="step-num">05</div><div><h3>Introducción</h3><p>Explica de forma directa el motivo de la carta, el puesto al que se desea aplicar y, cuando corresponda, dónde se encontró la vacante.</p></div></div>
+<div class="step"><div class="step-num">06</div><div><h3>Desarrollo</h3><p>Presenta las habilidades, la formación, los conocimientos y la experiencia que hacen que el candidato pueda desempeñar el puesto.</p></div></div>
+<div class="step"><div class="step-num">07</div><div><h3>Despedida</h3><p>Agradece el tiempo y la atención. Puedes expresar disponibilidad para ampliar información o participar en una entrevista.</p></div></div>
+<div class="step"><div class="step-num">08</div><div><h3>Firma</h3><p>Finaliza con una fórmula de cortesía y el nombre completo del remitente. En documentos impresos puede incluirse una firma manuscrita.</p></div></div>
+</div>
+<div class="banner red"><strong>REGLA DE ORO:</strong> redacta con claridad, evita errores ortográficos, no inventes experiencias y adapta el contenido al puesto solicitado.</div>
+<button class="btn" onclick="showPage('create')">Practicar creando una carta →</button>
+</section>
+
+<!-- CREAR -->
+<section class="page" id="create">
+<div class="eyebrow">TALLER DE CREACIÓN</div>
+<h2>Construye tu propia carta</h2>
+<p class="lead">Completa los campos y utiliza la herramienta para crear un modelo de solicitud. Los datos se organizan automáticamente en una vista previa que puedes revisar.</p>
+<div class="builder">
+<div class="form-box">
+<h3>✍️ Datos del documento</h3>
+<div class="field"><label>Nombre completo</label><input id="name" placeholder="Ej. María Pérez Rodríguez"></div>
+<div class="field"><label>Teléfono</label><input id="phone" placeholder="Ej. 809-000-0000"></div>
+<div class="field"><label>Correo electrónico</label><input id="email" type="email" placeholder="Ej. correo@email.com"></div>
+<div class="field"><label>Lugar y fecha</label><input id="date" placeholder="Ej. San Juan, 10 de diciembre de 2026"></div>
+<div class="field"><label>Empresa</label><input id="company" placeholder="Nombre de la empresa"></div>
+<div class="field"><label>Puesto solicitado</label><input id="job" placeholder="Ej. Asistente administrativo"></div>
+<div class="field"><label>Habilidades, formación o experiencia</label><textarea id="skills" placeholder="Describe tus conocimientos y capacidades..."></textarea></div>
+<div class="field"><label>Motivo por el que deseas trabajar allí</label><textarea id="reason" placeholder="Explica qué te interesa de esta oportunidad..."></textarea></div>
+<button class="btn red" style="width:100%" onclick="generateLetter()">GENERAR MI CARTA ✨</button>
+</div>
+<div class="preview-box">
+<h3>📄 Vista previa</h3>
+<div class="letter-preview" id="letter">Tu documento aparecerá aquí después de generar la carta.</div>
+<div class="actions">
+<button class="btn light" onclick="copyLetter()">Copiar texto</button>
+<button class="btn light" onclick="printLetter()">Imprimir / PDF</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMPARTIR -->
+<section class="page" id="share">
+<div class="eyebrow">COMPARTE TU DOCUMENTO</div>
+<h2>¿Qué puedes hacer con tu carta?</h2>
+<p class="lead">Después de crear tu documento, puedes revisarlo, copiarlo, imprimirlo o preparar un mensaje para compartirlo. Comprueba siempre que los datos sean correctos antes de enviarlo.</p>
+<div class="share-grid">
+<div class="share-card"><div class="card-icon">📋</div><h3>Copiar documento</h3><p>Copia el contenido generado y pégalo en un documento de Word, Google Docs u otra aplicación de escritura.</p><button class="btn light" onclick="copyLetter()">Copiar mi carta</button></div>
+<div class="share-card"><div class="card-icon">🖨️</div><h3>Imprimir o guardar</h3><p>Abre la vista de impresión del navegador. Desde allí puedes imprimir en papel o elegir guardar como PDF.</p><button class="btn light" onclick="printLetter()">Imprimir / PDF</button></div>
+<div class="share-card"><div class="card-icon">✉️</div><h3>Preparar un correo</h3><p>Prepara un mensaje de correo electrónico con el texto de tu carta. Revisa el destinatario y adjunta tu currículum si corresponde.</p><button class="btn light" onclick="emailLetter()">Preparar correo</button></div>
+</div>
+<div class="banner"><strong>IMPORTANTE:</strong> esta plataforma no envía documentos por sí sola. El botón de correo abre tu aplicación de correo para que tú revises y decidas si deseas enviarlo.</div>
+</section>
+
+<!-- LABORATORIO -->
+<section class="page" id="lab">
+<div class="eyebrow">LABORATORIO DE ESCRITURA</div>
+<h2>Detecta, corrige y mejora</h2>
+<p class="lead">En esta sección aprenderás a identificar errores comunes y a mejorar la calidad de una carta laboral. Lee cada situación y selecciona la respuesta más adecuada.</p>
+<div class="activity-box">
+<h3>🔬 Actividad 1: elige la mejor redacción</h3>
+<div class="exercise">
+<label>¿Cuál de estas expresiones es más apropiada para una carta formal?</label>
+<select id="lab1">
+<option value="">Selecciona una respuesta</option>
+<option value="bad">Hola, quiero el trabajo.</option>
+<option value="good">Me dirijo a ustedes para expresar mi interés en la vacante.</option>
+<option value="bad2">Dame una oportunidad porque sí.</option>
+</select>
+</div>
+<div class="exercise">
+<label>¿Qué debe evitarse en una carta laboral?</label>
+<select id="lab2">
+<option value="">Selecciona una respuesta</option>
+<option value="good">Los errores ortográficos y la información inventada.</option>
+<option value="bad">Los datos de contacto.</option>
+<option value="bad2">El saludo formal.</option>
+</select>
+</div>
+<div class="exercise">
+<label>¿Qué debe explicar el desarrollo?</label>
+<select id="lab3">
+<option value="">Selecciona una respuesta</option>
+<option value="bad">Únicamente el nombre de la empresa.</option>
+<option value="good">Las habilidades y conocimientos relacionados con el puesto.</option>
+<option value="bad2">Una historia que no tenga relación con el empleo.</option>
+</select>
+</div>
+<button class="btn" onclick="checkLab()">Comprobar mis respuestas</button>
+<div class="feedback" id="lab-feedback"></div>
+</div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section class="page" id="activities">
+<div class="eyebrow">APRENDE HACIENDO</div>
+<h2>Centro de actividades</h2>
+<p class="lead">Practica los conocimientos de forma dinámica. Cada ejercicio está diseñado para ayudarte a reconocer las partes de una carta y comprender cómo se utilizan.</p>
+
+<div class="activity-box">
+<h3>Actividad 1 · Identifica el elemento</h3>
+<p>Lee la frase y selecciona a qué parte de la carta pertenece.</p>
+<div class="exercise">
+<strong>«Departamento de Recursos Humanos, Empresa Ejemplo»</strong>
+<select id="act1"><option value="">Elige el elemento</option><option>Remitente</option><option>Destinatario</option><option>Despedida</option></select>
+</div>
+<button class="btn light" onclick="checkSelect('act1','Destinatario','fb1')">Comprobar</button>
+<div class="feedback" id="fb1"></div>
+</div>
+
+<div class="activity-box">
+<h3>Actividad 2 · Ordena la carta</h3>
+<p>Selecciona el orden correcto de los elementos que aparecen en una carta formal.</p>
+<div class="exercise">
+<label>¿Qué debe aparecer antes del saludo?</label>
+<select id="act2"><option value="">Selecciona</option><option>Firma</option><option>Datos del destinatario</option><option>Despedida</option></select>
+</div>
+<button class="btn light" onclick="checkSelect('act2','Datos del destinatario','fb2')">Comprobar</button>
+<div class="feedback" id="fb2"></div>
+</div>
+
+<div class="activity-box">
+<h3>Actividad 3 · Completa la frase</h3>
+<p>Escribe el nombre de la parte que presenta las habilidades del candidato.</p>
+<div class="exercise">
+<input id="act3" placeholder="Escribe tu respuesta">
+</div>
+<button class="btn light" onclick="checkText('act3','desarrollo','fb3')">Comprobar</button>
+<div class="feedback" id="fb3"></div>
+</div>
+
+<div class="activity-box">
+<h3>Actividad 4 · Verdadero o falso</h3>
+<p>Una carta de solicitud de empleo debe contener información clara y relacionada con el puesto.</p>
+<select id="act4"><option value="">Selecciona</option><option value="true">Verdadero</option><option value="false">Falso</option></select>
+<button class="btn light" onclick="checkSelect('act4','true','fb4')">Comprobar</button>
+<div class="feedback" id="fb4"></div>
+</div>
+</section>
+
+<!-- AULA -->
+<section class="page" id="classroom">
+<div class="eyebrow">DICCIONARIO Y CONSULTA</div>
+<h2>Aula educativa</h2>
+<p class="lead">Busca palabras, definiciones y conceptos que aparecen en el mundo de la comunicación laboral. Puedes escribir una palabra o parte de una definición.</p>
+<div class="search-row">
+<input id="search" placeholder="Ej. remitente, vacante, currículum..." oninput="searchGlossary()">
+<button class="btn" onclick="searchGlossary()">Buscar</button>
+</div>
+<div id="glossary"></div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section class="page" id="library">
+<div class="eyebrow">MODELOS PARA ESTUDIAR</div>
+<h2>Biblioteca de ejemplos</h2>
+<p class="lead">Consulta diferentes modelos de cartas. Son ejemplos educativos que puedes utilizar para comprender cómo adaptar el lenguaje y el contenido a cada situación.</p>
+
+<div class="example-card">
+<h3>📄 Modelo 1 · Solicitud de empleo</h3>
+<p>Ejemplo de una solicitud dirigida al departamento de Recursos Humanos para una vacante publicada.</p>
+<pre>María Pérez Rodríguez
+Teléfono: 809-000-0000
+Correo: maria@email.com
+
+San Juan, 10 de diciembre de 2026.
+
+Departamento de Recursos Humanos
+Empresa Ejemplo
+
+Estimado equipo de selección:
+
+Me dirijo a ustedes para expresar mi interés en la vacante de asistente administrativo. Considero que mi formación y mis habilidades de organización y comunicación pueden contribuir al trabajo de su equipo.
+
+Agradezco su atención y quedo a su disposición para una entrevista.
+
+Atentamente,
+
+María Pérez Rodríguez</pre>
+<button class="btn light" onclick="copyExample(0)">Copiar ejemplo</button>
+</div>
+
+<div class="example-card">
+<h3>📄 Modelo 2 · Carta de presentación</h3>
+<p>Ejemplo de una carta breve que acompaña al currículum y destaca el perfil del candidato.</p>
+<pre>Juan Manuel Santos
+juan@email.com
+
+San Juan, 10 de diciembre de 2026.
+
+Equipo de selección
+Organización Ejemplo
+
+Estimados señores:
+
+Por medio de la presente, deseo presentar mi perfil profesional para ser considerado en futuras oportunidades laborales. Cuento con formación académica y habilidades de comunicación, organización y trabajo en equipo.
+
+Me interesa la posibilidad de aportar mis conocimientos y continuar desarrollándome profesionalmente.
+
+Atentamente,
+
+Juan Manuel Santos</pre>
+<button class="btn light" onclick="copyExample(1)">Copiar ejemplo</button>
+</div>
+
+<div class="example-card">
+<h3>📄 Modelo 3 · Seguimiento de solicitud</h3>
+<p>Ejemplo de un mensaje respetuoso para consultar sobre una candidatura anterior.</p>
+<pre>Laura Gómez
+laura@email.com
+
+San Juan, 10 de diciembre de 2026.
+
+Departamento de Recursos Humanos
+Empresa Ejemplo
+
+Estimado equipo:
+
+Me comunico respetuosamente para dar seguimiento a mi solicitud para la vacante de asistente. Agradezco la oportunidad de participar en el proceso y quisiera consultar si existe alguna actualización sobre mi candidatura.
+
+Muchas gracias por su tiempo.
+
+Atentamente,
+
+Laura Gómez</pre>
+<button class="btn light" onclick="copyExample(2)">Copiar ejemplo</button>
+</div>
+</section>
+
+<!-- EXÁMENES -->
+<section class="page" id="exams">
+<div class="eyebrow">EVALUACIÓN DEL APRENDIZAJE</div>
+<h2>Centro de exámenes</h2>
+<p class="lead">Aquí encontrarás tres evaluaciones diferentes. Cada examen contiene quince preguntas y se califica automáticamente. Lee con atención antes de seleccionar tus respuestas.</p>
+
+<div id="exam-menu" class="exam-select">
+<div class="exam-choice" onclick="startExam(0)">
+<div class="card-icon">📝</div>
+<h3>Examen 1</h3>
+<p>Conceptos, definiciones, tipos y funciones de las cartas laborales.</p>
+<span class="pill">15 PREGUNTAS</span>
+</div>
+<div class="exam-choice" onclick="startExam(1)">
+<div class="card-icon">📚</div>
+<h3>Examen 2</h3>
+<p>Estructura, elementos, orden y características de una carta.</p>
+<span class="pill">15 PREGUNTAS</span>
+</div>
+<div class="exam-choice" onclick="startExam(2)">
+<div class="card-icon">🎓</div>
+<h3>Examen 3</h3>
+<p>Redacción, situaciones prácticas y aplicación de conocimientos.</p>
+<span class="pill">15 PREGUNTAS</span>
+</div>
+</div>
+
+<div id="exam-area" class="exam-box hidden">
+<div class="exam-top">
+<span id="exam-name">EXAMEN 1</span>
+<span id="exam-count">PREGUNTA 1 DE 15</span>
+</div>
+<div class="exam-progress"><span id="exam-bar"></span></div>
+<h3 class="question" id="exam-question"></h3>
+<div id="exam-options"></div>
+<div class="exam-actions">
+<button class="btn light" onclick="backToExams()">Salir del examen</button>
+<button class="btn" id="exam-next" onclick="nextExamQuestion()" disabled>Siguiente →</button>
+</div>
+</div>
+</section>
+
+<!-- PROGRESO -->
+<section class="page" id="progress">
+<div class="eyebrow">TU RECORRIDO DE APRENDIZAJE</div>
+<h2>Mi progreso</h2>
+<p class="lead">En esta sección puedes consultar un resumen de las actividades y evaluaciones completadas durante esta sesión.</p>
+<div class="grid">
+<div class="progress-card"><div class="card-icon">🧩</div><h3>Actividades revisadas</h3><strong id="activity-count">0</strong><p>Ejercicios comprobados.</p></div>
+<div class="progress-card"><div class="card-icon">📝</div><h3>Exámenes terminados</h3><strong id="exam-count-total">0</strong><p>Evaluaciones completadas.</p></div>
+<div class="progress-card"><div class="card-icon">🏆</div><h3>Mejor puntuación</h3><strong id="best-score">0/15</strong><p>Tu mejor resultado.</p></div>
+</div>
+<div class="activity-box">
+<h3>Resultados de tus exámenes</h3>
+<div id="exam-history">Todavía no has terminado ningún examen.</div>
+</div>
+<div class="banner">Los resultados se mantienen mientras la página esté abierta. Si cierras o actualizas el navegador, el progreso de esta versión se reinicia.</div>
+</section>
+
+</main>
+
+<footer>
+<strong>CARTALAB · TU FUTURO COMIENZA CON UNA CARTA</strong>
+<p>Plataforma educativa sobre la carta de solicitud de empleo.</p>
+<p>Elianeo Otaño · Eddy Smilk · María Ester · Modiana · Yoanli · Angélica</p>
+</footer>
+</div>
+</div>
+
+<script>
+/* NAVEGACIÓN */
+let activitiesDone=0;
+let examResults=[];
+let currentExam=0;
+let currentQuestion=0;
+let selectedAnswer=null;
+
+function enterApp(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("app").style.display="block";
+ window.scrollTo(0,0);
+}
+function showPage(id,element){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-link").forEach(a=>a.classList.remove("active"));
+ if(element && element.classList.contains("nav-link"))element.classList.add("active");
+ else{
+  const ids=["home","types","importance","learn","create","share","lab","activities","classroom","library","exams","progress"];
+  const links=document.querySelectorAll(".nav-link");
+  let i=ids.indexOf(id);
+  if(i>=0)links[i].classList.add("active");
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="progress")updateProgress();
+}
+
+/* CARTA */
+let generatedText="";
+function generateLetter(){
+ const get=id=>document.getElementById(id).value.trim();
+ const name=get("name"),company=get("company"),job=get("job"),date=get("date");
+ if(!name||!company||!job||!date){
+  alert("Completa tu nombre, empresa, puesto y fecha.");
+  return;
+ }
+ const phone=get("phone"),email=get("email"),skills=get("skills"),reason=get("reason");
+ generatedText=
+ name+"\n"+
+ (phone?"Teléfono: "+phone+"\n":"")+
+ (email?"Correo: "+email+"\n":"")+
+ "\n"+date+"\n\n"+
+ "Departamento de Recursos Humanos\n"+company+"\n\n"+
+ "Estimado equipo de selección:\n\n"+
+ "Me dirijo a ustedes para expresar mi interés en la vacante de "+job+
+ " en "+company+".\n\n"+
+ (skills?"Cuento con las siguientes habilidades, conocimientos o experiencias: "+skills+".\n\n":"")+
+ (reason?reason+"\n\n":"")+
+ "Agradezco su tiempo y la atención prestada a mi solicitud. Quedo a su disposición para ampliar cualquier información y participar en una entrevista.\n\n"+
+ "Atentamente,\n\n"+name;
+ document.getElementById("letter").textContent=generatedText;
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);alert("¡Texto copiado!")}
+ catch(e){alert("Selecciona el texto y utiliza la opción Copiar de tu dispositivo.")}
+}
+function copyLetter(){
+ if(!generatedText){alert("Primero genera tu carta.");return}
+ copyText(generatedText);
+}
+function printLetter(){
+ if(!generatedText){alert("Primero genera tu carta.");return}
+ const w=window.open("","_blank");
+ if(!w){alert("Permite las ventanas emergentes para imprimir.");return}
+ const safe=generatedText.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ w.document.write("<html><head><title>Carta</title><style>body{font-family:Georgia;padding:55px;line-height:1.9;white-space:pre-wrap}</style></head><body>"+safe+"</body></html>");
+ w.document.close();w.focus();w.print();
+}
+function emailLetter(){
+ if(!generatedText){alert("Primero genera tu carta.");return}
+ const subject=encodeURIComponent("Solicitud de empleo");
+ const body=encodeURIComponent(generatedText);
+ location.href="mailto:?subject="+subject+"&body="+body;
+}
+
+/* LABORATORIO */
+function checkLab(){
+ const ids=["lab1","lab2","lab3"];
+ let correct=["good","good","good"],score=0;
+ ids.forEach((id,i)=>{if(document.getElementById(id).value===correct[i])score++});
+ document.getElementById("lab-feedback").textContent=
+ "Resultado: "+score+" de 3 respuestas correctas.";
+ activitiesDone++;updateProgress();
+}
+function checkSelect(id,answer,feedback){
+ const value=document.getElementById(id).value;
+ document.getElementById(feedback).textContent=
+ value===answer?"¡Correcto! Muy bien. 🌟":"Revisa el contenido e inténtalo otra vez.";
+ activitiesDone++;updateProgress();
+}
+function checkText(id,answer,feedback){
+ const value=document.getElementById(id).value.trim().toLowerCase();
+ document.getElementById(feedback).textContent=
+ value===answer?"¡Excelente! Has identificado el elemento.":"Pista: es la parte donde se presentan las capacidades del candidato.";
+ activitiesDone++;updateProgress();
+}
+
+/* AULA */
+const glossary=[
+["Carta de solicitud de empleo","Documento formal utilizado para expresar interés en ocupar un puesto de trabajo."],
+["Carta de presentación","Documento que acompaña al currículum y explica las cualidades y motivaciones del candidato."],
+["Remitente","Persona que escribe y envía el documento."],
+["Destinatario","Persona, empresa o departamento que recibe la comunicación."],
+["Saludo","Expresión de cortesía que inicia el mensaje."],
+["Introducción","Parte donde se explica el motivo de la carta y el puesto de interés."],
+["Desarrollo","Sección donde se presentan habilidades, conocimientos y experiencias."],
+["Despedida","Expresión formal que cierra el mensaje."],
+["Firma","Nombre de la persona que envía la carta."],
+["Currículum vitae","Documento que resume la formación, experiencia y habilidades de una persona."],
+["Vacante","Puesto de trabajo disponible en una organización."],
+["Recursos Humanos","Área encargada de gestionar asuntos relacionados con el personal de una empresa."],
+["Postulante","Persona que solicita o participa para conseguir un puesto de trabajo."],
+["Formalidad","Uso de un lenguaje respetuoso y adecuado para una comunicación profesional."],
+["Autocandidatura","Presentación espontánea de una candidatura sin que exista una vacante anunciada."],
+["Cualificación","Conjunto de conocimientos, preparación y capacidades para realizar una actividad."],
+["Entrevista laboral","Conversación entre un candidato y una organización para conocer su perfil."],
+["Experiencia laboral","Conocimientos y habilidades adquiridos mediante trabajos anteriores."],
+["Comunicación escrita","Transmisión de información mediante palabras escritas."],
+["Postulación","Acción de presentar una candidatura para un puesto."]
+];
+function renderGlossary(items){
+ const area=document.getElementById("glossary");area.innerHTML="";
+ if(!items.length){area.textContent="No se encontraron resultados.";return}
+ items.forEach(item=>{
+  const div=document.createElement("div");div.className="glossary-item";
+  const strong=document.createElement("strong");strong.textContent=item[0];
+  const p=document.createElement("p");p.textContent=item[1];
+  div.append(strong,p);area.appendChild(div);
+ });
+}
+function searchGlossary(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ renderGlossary(glossary.filter(x=>x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q)));
+}
+renderGlossary(glossary);
+
+/* BIBLIOTECA */
+const examples=[
+`María Pérez Rodríguez
+Teléfono: 809-000-0000
+Correo: maria@email.com
+
+San Juan, 10 de diciembre de 2026.
+
+Departamento de Recursos Humanos
+Empresa Ejemplo
+
+Estimado equipo de selección:
+
+Me dirijo a ustedes para expresar mi interés en la vacante de asistente administrativo. Considero que mi formación y mis habilidades de organización y comunicación pueden contribuir al trabajo de su equipo.
+
+Agradezco su atención y quedo a su disposición para una entrevista.
+
+Atentamente,
+
+María Pérez Rodríguez`,
+`Juan Manuel Santos
+juan@email.com
+
+San Juan, 10 de diciembre de 2026.
+
+Equipo de selección
+Organización Ejemplo
+
+Estimados señores:
+
+Por medio de la presente, deseo presentar mi perfil profesional para ser considerado en futuras oportunidades laborales. Cuento con formación académica y habilidades de comunicación, organización y trabajo en equipo.
+
+Me interesa la posibilidad de aportar mis conocimientos y continuar desarrollándome profesionalmente.
+
+Atentamente,
+
+Juan Manuel Santos`,
+`Laura Gómez
+laura@email.com
+
+San Juan, 10 de diciembre de 2026.
+
+Departamento de Recursos Humanos
+Empresa Ejemplo
+
+Estimado equipo:
+
+Me comunico respetuosamente para dar seguimiento a mi solicitud para la vacante de asistente. Agradezco la oportunidad de participar en el proceso y quisiera consultar si existe alguna actualización sobre mi candidatura.
+
+Muchas gracias por su tiempo.
+
+Atentamente,
+
+Laura Gómez`
+];
+function copyExample(i){copyText(examples[i])}
+
+/* EXÁMENES: 3 EVALUACIONES DE 15 PREGUNTAS */
+const exams=[
+[
+["¿Qué es una carta de solicitud de empleo?",["Un documento formal para solicitar un puesto","Una invitación personal","Un informe escolar"],0],
+["¿Cuál es su propósito principal?",["Contar una historia","Expresar interés en una vacante","Presentar una queja"],1],
+["¿Quién es el remitente?",["Quien recibe la carta","La empresa","Quien escribe la carta"],2],
+["¿Qué es una vacante?",["Un puesto disponible","Una entrevista","Un documento"],0],
+["¿Qué es el destinatario?",["Quien escribe","Quien recibe la carta","Quien imprime"],1],
+["¿Qué área suele recibir solicitudes laborales?",["Biblioteca","Contabilidad escolar","Recursos Humanos"],2],
+["¿Qué acompaña frecuentemente a una solicitud?",["El currículum vitae","Una receta","Una invitación"],0],
+["¿Qué permite la carta?",["Garantizar un contrato","Presentar formalmente una candidatura","Evitar entrevistas"],1],
+["¿Qué caracteriza una comunicación formal?",["Expresiones irrespetuosas","Abreviaturas informales","Lenguaje claro y respetuoso"],2],
+["¿Qué es una autocandidatura?",["Una candidatura espontánea","Una renuncia","Una evaluación"],0],
+["¿Para qué sirve una carta de presentación?",["Para sustituir una entrevista","Para destacar el perfil del candidato","Para solicitar vacaciones"],1],
+["¿Qué se busca con una carta de seguimiento?",["Cambiar de identidad","Presentar una queja","Consultar el estado de una solicitud"],2],
+["¿Qué es una cualificación?",["Preparación y capacidades","Una dirección","Una despedida"],0],
+["¿Una carta garantiza conseguir empleo?",["Sí, siempre","No, es parte de la candidatura","Solo si es larga"],1],
+["¿Qué debe comunicar una buena carta?",["Información inventada","Datos irrelevantes","Interés y capacidades relacionadas con el puesto"],2]
+],
+[
+["¿Qué aparece normalmente al inicio de la carta?",["Datos del remitente","Firma final","Despedida"],0],
+["¿Para qué se incluye la fecha?",["Para decorar","Para indicar cuándo se redactó","Para sustituir el saludo"],1],
+["¿Qué identifica al destinatario?",["La experiencia","La firma","La persona o empresa que recibe"],2],
+["¿Cuál es un saludo formal?",["Estimado equipo de selección","Qué tal, gente","Oye, necesito trabajo"],0],
+["¿Qué contiene la introducción?",["La firma","El motivo de la carta","La dirección de la empresa únicamente"],1],
+["¿Qué se presenta en el desarrollo?",["Solo la fecha","Solo el saludo","Habilidades y conocimientos"],2],
+["¿Qué expresa la despedida?",["Cortesía y agradecimiento","El título del documento","La dirección del remitente"],0],
+["¿Qué aparece en la firma?",["El nombre de la empresa","El nombre del remitente","El nombre de la vacante"],1],
+["¿Qué debe incluir el remitente?",["Solo una fotografía","Una lista de empresas","Datos de contacto"],2],
+["¿Qué orden es más adecuado?",["Remitente, fecha, destinatario, saludo y cuerpo","Firma, saludo y fecha","Despedida, desarrollo y remitente"],0],
+["¿Por qué se recomienda un párrafo breve?",["Para ocultar información","Para facilitar la lectura","Para evitar el saludo"],1],
+["¿Qué debe evitarse en la estructura?",["La fecha","El destinatario","La desorganización"],2],
+["¿Qué información ayuda a contactar al candidato?",["Teléfono y correo","Color favorito","Comida preferida"],0],
+["¿Dónde se explican las habilidades?",["En la fecha","En el desarrollo","En el saludo"],1],
+["¿Qué cierra el documento?",["El destinatario","La introducción","La despedida y firma"],2]
+],
+[
+["¿Cuál es la mejor introducción?",["Me interesa la vacante de asistente publicada por su empresa.","Hola, quiero trabajar.","Dame una oportunidad."],0],
+["¿Qué debes hacer antes de enviar una carta?",["Inventar experiencia","Revisar ortografía y datos","Escribir sin leer"],1],
+["¿Cómo debes describir tus habilidades?",["Con exageraciones","Sin relación con el puesto","Con información verdadera y pertinente"],2],
+["¿Qué tono conviene utilizar?",["Respetuoso y profesional","Agresivo","Demasiado informal"],0],
+["¿Qué puedes mencionar si no tienes experiencia laboral?",["Experiencias inventadas","Formación, proyectos y habilidades reales","Información falsa"],1],
+["¿Qué hacer si conoces el nombre del destinatario?",["Ignorarlo siempre","Escribir un apodo","Utilizarlo correctamente"],2],
+["¿Qué es una carta personalizada?",["Una carta adaptada a la empresa y al puesto","Una carta idéntica para todos","Una carta sin destinatario"],0],
+["¿Qué debe hacerse con la información de contacto?",["Eliminarla","Comprobar que esté actualizada","Cambiarla por datos falsos"],1],
+["¿Qué expresa una despedida adecuada?",["Una exigencia","Una amenaza","Agradecimiento y disponibilidad"],2],
+["¿Qué se debe evitar en el desarrollo?",["Información irrelevante y repetitiva","Habilidades relacionadas","Experiencia real"],0],
+["¿Qué herramienta puede acompañar la carta?",["Una lista de compras","El currículum vitae","Un menú"],1],
+["¿Qué es una entrevista laboral?",["Una carta","Una firma","Una conversación de selección"],2],
+["¿Qué debes hacer al compartir tu carta?",["Revisar el destinatario y el documento","Enviar sin comprobar","Publicar datos personales innecesarios"],0],
+["¿Qué aporta una buena presentación?",["Garantiza el empleo","Facilita la lectura y transmite cuidado","Sustituye las cualificaciones"],1],
+["¿Cuál es la mejor actitud al redactar?",["Inventar logros","Usar lenguaje irrespetuoso","Ser claro, honesto y profesional"],2]
+]
+];
+
+function startExam(index){
+ currentExam=index;currentQuestion=0;selectedAnswer=null;
+ document.getElementById("exam-menu").classList.add("hidden");
+ document.getElementById("exam-area").classList.remove("hidden");
+ document.getElementById("exam-name").textContent="EXAMEN "+(index+1);
+ renderQuestion();
+}
+function renderQuestion(){
+ const q=exams[currentExam][currentQuestion];
+ selectedAnswer=null;
+ document.getElementById("exam-count").textContent="PREGUNTA "+(currentQuestion+1)+" DE 15";
+ document.getElementById("exam-question").textContent=q[0];
+ document.getElementById("exam-bar").style.width=(currentQuestion/15*100)+"%";
+ document.getElementById("exam-next").disabled=true;
+ document.getElementById("exam-next").textContent=currentQuestion===14?"Finalizar examen":"Siguiente →";
+ const area=document.getElementById("exam-options");area.innerHTML="";
+ q[1].forEach((option,i)=>{
+  const b=document.createElement("button");
+  b.className="option";b.textContent=String.fromCharCode(65+i)+". "+option;
+  b.onclick=()=>{
+   selectedAnswer=i;
+   area.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));
+   b.classList.add("selected");
+   document.getElementById("exam-next").disabled=false;
+  };
+  area.appendChild(b);
+ });
+}
+function nextExamQuestion(){
+ if(selectedAnswer===null)return;
+ if(!window.examAnswers)window.examAnswers=[];
+ window.examAnswers[currentQuestion]=selectedAnswer;
+ if(currentQuestion<14){currentQuestion++;renderQuestion()}
+ else finishExam();
+}
+function finishExam(){
+ let score=0;
+ exams[currentExam].forEach((q,i)=>{if(window.examAnswers[i]===q[2])score++});
+ examResults[currentExam]=score;
+ document.getElementById("exam-area").innerHTML=
+ `<div class="result">
+ <div style="font-size:45px">🏆</div>
+ <h2>¡Examen completado!</h2>
+ <strong>${score}/15</strong>
+ <p>Tu puntuación es de ${Math.round(score/15*100)}%.</p>
+ <p>${score>=13?"¡Excelente dominio del tema!":score>=10?"¡Buen trabajo! Sigue repasando.":"Sigue estudiando y vuelve a intentarlo."}</p>
+ <button class="btn" onclick="backToExams()">Volver a los exámenes</button>
+ </div>`;
+ window.examAnswers=[];
+ updateProgress();
+}
+function backToExams(){
+ document.getElementById("exam-menu").classList.remove("hidden");
+ document.getElementById("exam-area").classList.add("hidden");
+ document.getElementById("exam-area").innerHTML=`
+ <div class="exam-top"><span id="exam-name">EXAMEN</span><span id="exam-count"></span></div>
+ <div class="exam-progress"><span id="exam-bar"></span></div>
+ <h3 class="question" id="exam-question"></h3>
+ <div id="exam-options"></div>
+ <div class="exam-actions"><button class="btn light" onclick="backToExams()">Salir del examen</button><button class="btn" id="exam-next" onclick="nextExamQuestion()" disabled>Siguiente →</button></div>`;
+}
+
+/* PROGRESO */
+function updateProgress(){
+ document.getElementById("activity-count").textContent=activitiesDone;
+ const finished=examResults.filter(x=>typeof x==="number");
+ document.getElementById("exam-count-total").textContent=finished.length;
+ const best=finished.length?Math.max(...finished):0;
+ document.getElementById("best-score").textContent=best+"/15";
+ const history=document.getElementById("exam-history");
+ if(!finished.length){history.textContent="Todavía no has terminado ningún examen.";return}
+ history.innerHTML="";
+ examResults.forEach((score,i)=>{
+  if(typeof score==="number"){
+   const p=document.createElement("p");
+   p.textContent="Examen "+(i+1)+": "+score+" de 15 respuestas correctas.";
+   history.appendChild(p);
+  }
+ });
+}
+</script>
+</body>
+</html>
